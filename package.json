@@ -1,0 +1,17 @@
+{
+  "name": "dsh-go-termux-ssh",
+  "version": "0.3.4",
+  "private": true,
+  "description": "Check the local Termux SSH connection and guide the DSH Agent through using it.",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": ["lib", "skills", "cordis.patch.yml", "README.md"],
+  "engines": { "node": ">=22.19", "dsh": ">=0.3.0-rc.2 <0.4.0-0" },
+  "peerDependencies": { "@deepseek-ai/dsh-tools": ">=0.3.0-rc.2 <0.4.0-0" },
+  "dsh": { "bundle": { "patch": "./cordis.patch.yml" } }
+}
